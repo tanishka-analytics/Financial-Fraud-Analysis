@@ -8,8 +8,8 @@
 CREATE DATABASE IF NOT EXISTS financial_fraud_analysis;
 USE financial_fraud_analysis;
 
--- 1. Preview 10 records
-SELECT * FROM transactions LIMIT 10;
+-- 1. Preview 5 records
+SELECT * FROM transactions LIMIT 5;
 
 -- 2. Count all transactions
 SELECT COUNT(*) AS total_transactions
@@ -46,12 +46,12 @@ FROM transactions
 GROUP BY type
 ORDER BY fraud_transactions DESC;
 
--- 8. Top 10 highest-value fraud-labelled transactions
+-- 8. Top 5 highest-value fraud-labelled transactions
 SELECT type, amount, nameOrig, nameDest
 FROM transactions
 WHERE isFraud = 1
 ORDER BY amount DESC
-LIMIT 10;
+LIMIT 5;
 
 -- 9. Average fraud-labelled transaction amount
 SELECT AVG(amount) AS average_fraud_amount
