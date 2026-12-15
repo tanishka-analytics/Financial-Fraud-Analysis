@@ -102,3 +102,124 @@ SELECT
 FROM transactions
 GROUP BY type
 ORDER BY fraud_percentage DESC;
+
+-- 15. Fraud Analysis Using CTE
+WITH fraud_summary AS (
+    SELECT
+        type,
+        COUNT(*) AS fraud_count,
+        SUM(amount) AS total_fraud_amount,
+        AVG(amount) AS average_fraud_amount
+    FROM transactions
+    WHERE isFraud = 1
+    GROUP BY type
+)
+SELECT *
+FROM fraud_summary
+ORDER BY total_fraud_amount DESC;
+
+-- 16. Ranking Fraud Transactions Using ROW_NUMBER()
+SELECT
+    nameOrig,
+    nameDest,
+    type,
+    amount,
+    ROW_NUMBER() OVER (ORDER BY amount DESC) AS transaction_rank
+FROM transactions
+WHERE isFraud = 1;
+
+-- 17. Ranking Fraud Transactions Using RANK()
+SELECT
+    nameOrig,
+    nameDest,
+    type,
+    amount,
+    RANK() OVER (ORDER BY amount DESC) AS fraud_rank
+FROM transactions
+WHERE isFraud = 1;
+
+-- 18. Cumulative Fraud Amount Using SUM() OVER()
+SELECT
+    step,
+    type,
+    amount,
+    SUM(amount) OVER (
+        ORDER BY step
+    ) AS cumulative_fraud_amount
+FROM transactions
+WHERE isFraud = 1;
+
+-- 19. Comparing Fraud Amounts Using LAG()
+SELECT
+    step,
+    type,
+    amount,
+    LAG(amount) OVER (
+        ORDER BY step
+    ) AS previous_fraud_amount
+FROM transactions
+WHERE isFraud = 1;
+
+-- 20. Fraud Analysis Using INNER JOIN
+SELECT
+    t.nameOrig,
+    t.nameDest,
+    t.type,
+    t.amount,
+    f.total_fraud_transactions
+FROM transactions t
+INNER JOIN (
+    SELECT
+        type,
+        COUNT(*) AS total_fraud_transactions
+    FROM transactions
+    WHERE isFraud = 1
+    GROUP BY type
+) f
+ON t.type = f.type
+WHERE t.isFraud = 1;
+
+-- 21. Fraud Analysis Using LEFT JOIN
+SELECT
+    t.type,
+    COUNT(*) AS total_transactions,
+    COALESCE(f.fraud_transactions, 0) AS fraud_transactions
+FROM transactions t
+LEFT JOIN (
+    SELECT
+        type,
+        COUNT(*) AS fraud_transactions
+    FROM transactions
+    WHERE isFraud = 1
+    GROUP BY type
+) f
+ON t.type = f.type
+GROUP BY t.type, f.fraud_transactions;
+
+-- 22. Finding Above-Average Fraud Transactions Using Subquery
+SELECT
+    nameOrig,
+    nameDest,
+    type,
+    amount
+FROM transactions
+WHERE isFraud = 1
+AND amount > (
+    SELECT AVG(amount)
+    FROM transactions
+    WHERE isFraud = 1
+)
+ORDER BY amount DESC;
+
+-- 23. Categorizing Transactions Using CASE Statement
+SELECT
+    nameOrig,
+    type,
+    amount,
+    CASE
+        WHEN amount >= 100000 THEN 'High Value'
+        WHEN amount >= 50000 THEN 'Medium Value'
+        ELSE 'Low Value'
+    END AS transaction_category
+FROM transactions
+ORDER BY amount DESC;
