@@ -39,6 +39,10 @@ The objective is to explore transaction behaviour, calculate fraud percentages, 
 - MIN()
 - ROUND()
 - LIMIT
+- JOINs (INNER JOIN, LEFT JOIN)
+- Window Functions (ROW_NUMBER, RANK, SUM OVER, LAG)
+- CTEs and Subqueries
+- CASE Statements and Aggregations
 
 ## 6. Analysis Performed
 The project includes 14 SQL queries covering:
@@ -57,6 +61,15 @@ The project includes 14 SQL queries covering:
 12. Analysing sender balance differences.
 13. Calculating average fraud amount by transaction type.
 14. Calculating fraud percentage by transaction type.
+15. Fraud Analysis Using CTE
+16. Ranking Fraud Transactions Using ROW_NUMBER()
+17. Ranking Fraud Transactions Using RANK()
+18. Cumulative Fraud Amount Using SUM() OVER()
+19. Comparing Fraud Amounts Using LAG()
+20. Fraud Analysis Using INNER JOIN
+21. Fraud Analysis Using LEFT JOIN
+22. Finding Above-Average Fraud Transactions Using Subquery
+23. Categorizing Transactions Using CASE Statement
 
 ## 7. Key Findings
 - The dataset contains 10,000 transactions.
