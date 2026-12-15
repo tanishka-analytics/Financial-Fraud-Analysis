@@ -45,7 +45,7 @@ The objective is to explore transaction behaviour, calculate fraud percentages, 
 - CASE Statements and Aggregations
 
 ## 6. Analysis Performed
-The project includes 14 SQL queries covering:
+The project includes 23 SQL queries covering:
 
 1. Database and table selection.
 2. Previewing transaction records.
